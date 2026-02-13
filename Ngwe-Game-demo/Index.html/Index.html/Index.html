@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Seed Math - TikTok Review Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode.js/1.5.3/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=TikTok:wght@400;600;700;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    
+    @keyframes seedBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.1); }
+    }
+    
+    @keyframes starBurst {
+      0% { transform: scale(0) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+      100% { transform: scale(0) rotate(360deg); opacity: 0; }
+    }
+    
+    @keyframes celebrate {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.1) rotate(-5deg); }
+      75% { transform: scale(1.1) rotate(5deg); }
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    
+    @keyframes slideIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    @keyframes shimmer {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    
+    .seed-bounce { animation: seedBounce 0.5s ease-in-out; }
+    .star-burst { animation: starBurst 0.8s ease-out forwards; }
+    .celebrate { animation: celebrate 0.5s ease-in-out; }
+    .pulse { animation: pulse 2s ease-in-out infinite; }
+    .float { animation: float 3s ease-in-out infinite; }
+    .shake { animation: shake 0.4s ease-in-out; }
+    .slide-in { animation: slideIn 0.5s ease-out; }
+    .shimmer { animation: shimmer 2s ease-in-out infinite; }
+    
+    .pit {
+      background: linear-gradient(145deg, #8B4513 0%, #654321 50%, #4a3218 100%);
+      box-shadow: inset 0 4px 8px rgba(0,0,0,0.4), 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .pit:active {
+      transform: scale(0.98);
+    }
+    
+    .seed {
+      background: linear-gradient(135deg, #90EE90 0%, #228B22 50%, #006400 100%);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 2px rgba(255,255,255,0.3);
+    }
+    
+    .number-btn {
+      background: linear-gradient(145deg, #FFD700 0%, #FFA500 100%);
+      box-shadow: 0 4px 0 #CC8400, 0 6px 8px rgba(0,0,0,0.2);
+      transition: all 0.1s ease;
+    }
+    
+    .number-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 #CC8400, 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .game-board {
+      background: linear-gradient(180deg, #DEB887 0%, #D2B48C 50%, #C4A574 100%);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2), inset 0 2px 4px rgba(255,255,255,0.3);
+    }
+    
+    .review-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      border-color: #ec4899;
+    }
+    
+    .review-card.featured {
+      border-color: #fbbf24;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+    }
+    
+    .tab-btn {
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .tab-btn.active {
+      color: #ec4899;
+      font-weight: 700;
+    }
+    
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ec4899, #f472b6);
+      border-radius: 2px;
+    }
+    
+    .tiktok-btn {
+      background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    .tiktok-btn:hover {
+      background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+    }
+    
+    .qr-container {
+      background: white;
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .share-btn {
+      background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+    }
+    
+    .share-btn:hover {
+      background: linear-gradient(135deg, #f472b6 0%, #fbcfe8 100%);
+    }
+    
+    .music-btn {
+      position: fixed;
+      bottom-8 left-4;
+      z-index: 40;
+      background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+      border: none;
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .music-btn:hover {
+      transform: scale(1.1);
+    }
+    
+    .music-btn.playing {
+      animation: pulse 1s ease-in-out infinite;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full overflow-auto bg-gradient-to-br from-black via-gray-900 to-black">
+  <div id="app" class="min-h-full w-full flex flex-col"><!-- Music Toggle Button --> <button id="music-toggle" class="music-btn" title="Toggle Background Music">🎵</button> <!-- TikTok Header -->
+   <header class="bg-black/80 backdrop-blur border-b border-pink-500/30 sticky top-0 z-50 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-4">
+     <div class="flex justify-between items-start mb-2">
+      <div>
+       <h1 id="platform-title" class="text-4xl font-black bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 bg-clip-text text-transparent">🌱 Seed Math</h1>
+       <p id="platform-subtitle" class="text-sm text-pink-300 mt-1">Leave your review!</p>
+      </div><a id="tiktok-link" href="https://www.tiktok.com/@ngwex1?_r=1&amp;_t=ZS-93rfhPQjyeF" target="_blank" rel="noopener noreferrer" class="tiktok-btn px-4 py-2 rounded-full text-white font-bold text-sm flex items-center gap-2 hover:scale-105 transition"> 🎵 View on TikTok </a>
+     </div>
+    </div>
+   </header><!-- Tab Navigation -->
+   <nav class="bg-gray-900/80 backdrop-blur border-b border-pink-500/20">
+    <div class="max-w-6xl mx-auto px-4">
+     <div class="flex gap-4 overflow-x-auto"><button id="tab-play" class="tab-btn active px-4 py-3 font-semibold text-pink-400 text-sm lg:text-base whitespace-nowrap"> 🎮 Play </button> <button id="tab-reviews" class="tab-btn px-4 py-3 font-semibold text-gray-400 text-sm lg:text-base whitespace-nowrap"> ⭐ Reviews </button> <button id="tab-share" class="tab-btn px-4 py-3 font-semibold text-gray-400 text-sm lg:text-base whitespace-nowrap"> 📤 Share </button>
+     </div>
+    </div>
+   </nav><!-- Content -->
+   <main class="flex-1 max-w-6xl mx-auto w-full px-4 py-6"><!-- PLAY TAB -->
+    <div id="play-tab" class="space-y-6">
+     <div class="grid lg:grid-cols-3 gap-6"><!-- Game Area -->
+      <div class="lg:col-span-2">
+       <div class="bg-gray-800/80 backdrop-blur rounded-3xl p-6 shadow-xl border border-gray-700"><!-- Game Board -->
+        <div id="game-board" class="game-board w-full rounded-3xl p-4 mb-6">
+         <div class="grid grid-cols-4 gap-3 mb-3">
+          <div class="pit rounded-2xl aspect-square flex flex-wrap content-center justify-center gap-1 p-2 cursor-pointer" data-pit="0"></div>
+          <div class="pit rounded-2xl aspect-square flex flex-wrap content-center justify-center gap-1 p-2 cursor-pointer" data-pit="1"></div>
+          <div class="pit rounded-2xl aspect-square flex flex-wrap content-center justify-center gap-1 p-2 cursor-pointer" data-pit="2"></div>
+          <div class="pit rounded-2xl aspect-square flex flex-wrap content-center justify-center gap-1 p-2 cursor-pointer" data-pit="3"></div>
+         </div>
+         <div class="grid grid-cols-4 gap-3">
+          <div class="pit rounded-2xl aspect-square flex flex-wrap content-center justify-center gap-1 p-2 cursor-pointer" data-pit="4"></div>
+          <div class="pit rounded-2xl aspect-square flex flex-wrap content-center justify-center gap-1 p-2 cursor-pointer" data-pit="5"></div>
+          <div class="pit rounded-2xl aspect-square flex flex-wrap content-center justify-center gap-1 p-2 cursor-pointer" data-pit="6"></div>
+          <div class="pit rounded-2xl aspect-square flex flex-wrap content-center justify-center gap-1 p-2 cursor-pointer" data-pit="7"></div>
+         </div>
+        </div><!-- Question Area -->
+        <div id="question-area" class="bg-gray-700/80 backdrop-blur rounded-2xl p-4 mb-4 shadow-lg hidden">
+         <p id="question-text" class="text-xl font-bold text-center text-amber-300 mb-3">How many seeds now?</p>
+         <div class="flex justify-center mb-4">
+          <div class="bg-amber-900/30 rounded-xl p-3 flex flex-wrap justify-center gap-1 min-w-24 min-h-16" id="target-seeds"></div>
+         </div>
+         <div class="grid grid-cols-5 gap-2"><button class="number-btn rounded-xl py-2 text-lg font-bold text-amber-900" data-num="1">1</button> <button class="number-btn rounded-xl py-2 text-lg font-bold text-amber-900" data-num="2">2</button> <button class="number-btn rounded-xl py-2 text-lg font-bold text-amber-900" data-num="3">3</button> <button class="number-btn rounded-xl py-2 text-lg font-bold text-amber-900" data-num="4">4</button> <button class="number-btn rounded-xl py-2 text-lg font-bold text-amber-900" data-num="5">5</button> <button class="number-btn rounded-xl py-2 text-lg font-bold text-amber-900" data-num="6">6</button> <button class="number-btn rounded-xl py-2 text-lg font-bold text-amber-900" data-num="7">7</button> <button class="number-btn rounded-xl py-2 text-lg font-bold text-amber-900" data-num="8">8</button> <button class="number-btn rounded-xl py-2 text-lg font-bold text-amber-900" data-num="9">9</button> <button class="number-btn rounded-xl py-2 text-lg font-bold text-amber-900" data-num="10">10</button>
+         </div>
+        </div><!-- Feedback Area -->
+        <div id="feedback-area" class="text-center hidden">
+         <div id="feedback-content" class="bg-gray-700/80 backdrop-blur rounded-2xl p-4 shadow-lg">
+          <p id="feedback-text" class="text-2xl font-bold"></p>
+          <div id="stars-container" class="flex justify-center gap-2 mt-2"></div>
+         </div>
+        </div><!-- Instructions -->
+        <div id="instructions" class="bg-gradient-to-r from-pink-500/30 to-red-500/30 backdrop-blur rounded-2xl p-4 text-center border border-pink-500/50">
+         <p class="text-pink-200 font-semibold">👆 Tap a pit to start playing!</p>
+        </div>
+       </div>
+      </div><!-- Stats Sidebar -->
+      <div class="space-y-4">
+       <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-4 shadow-lg">
+        <p class="text-sm text-white/80 font-semibold">Score</p>
+        <p id="score-display" class="text-5xl font-black text-white">0</p>
+       </div>
+       <div class="bg-gradient-to-br from-pink-500 to-red-600 rounded-2xl p-4 shadow-lg">
+        <p class="text-sm text-white/80 font-semibold">Level</p>
+        <p id="level-display" class="text-5xl font-black text-white">1</p>
+       </div>
+       <div class="bg-gray-800/80 backdrop-blur rounded-2xl p-4 shadow-lg border border-gray-700 space-y-2"><button id="reset-game-btn" class="w-full bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-white font-bold py-2 rounded-lg transition transform hover:scale-105"> 🔄 New Game </button> <button id="leave-review-btn" class="w-full share-btn text-white font-bold py-2 rounded-lg transition transform hover:scale-105"> ⭐ Leave Review </button>
+       </div>
+      </div>
+     </div>
+    </div><!-- REVIEWS TAB -->
+    <div id="reviews-tab" class="hidden space-y-8"><!-- Write Review Form -->
+     <div class="bg-gray-800/80 backdrop-blur rounded-3xl p-6 shadow-xl border border-gray-700">
+      <h2 class="text-3xl font-black bg-gradient-to-r from-pink-400 to-red-400 bg-clip-text text-transparent mb-6">📝 Leave Your Review</h2>
+      <div class="space-y-4">
+       <div><label class="block text-sm font-bold text-pink-300 mb-2">Your Name</label> <input id="review-name" type="text" placeholder="Enter your TikTok name" class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-pink-500" maxlength="30">
+       </div>
+       <div><label class="block text-sm font-bold text-pink-300 mb-2">Rating</label>
+        <div class="flex gap-2" id="rating-stars"><span data-rating="1" class="cursor-pointer text-4xl hover:scale-125 transition">⭐</span> <span data-rating="2" class="cursor-pointer text-4xl hover:scale-125 transition">⭐</span> <span data-rating="3" class="cursor-pointer text-4xl hover:scale-125 transition">⭐</span> <span data-rating="4" class="cursor-pointer text-4xl hover:scale-125 transition">⭐</span> <span data-rating="5" class="cursor-pointer text-4xl hover:scale-125 transition">⭐</span>
+        </div>
+        <p id="rating-display" class="text-sm text-gray-400 mt-2">Select a rating</p>
+       </div>
+       <div><label class="block text-sm font-bold text-pink-300 mb-2">Review Title</label> <input id="review-title" type="text" placeholder="e.g., So fun and addictive!" class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-pink-500" maxlength="100">
+       </div>
+       <div><label class="block text-sm font-bold text-pink-300 mb-2">Your Thoughts</label> <textarea id="review-text" placeholder="What did you think? Any tips for players?" class="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-pink-500 h-20 resize-none" maxlength="500"></textarea>
+       </div><button id="submit-review-btn" class="w-full share-btn text-white font-bold py-3 rounded-lg transition transform hover:scale-105"> 📤 Submit Review </button>
+      </div>
+     </div><!-- Featured Reviews -->
+     <div id="featured-reviews-section" class="hidden">
+      <h2 class="text-2xl font-black text-transparent bg-gradient-to-r from-yellow-400 to-red-400 bg-clip-text mb-4">⭐ Top Rated Reviews</h2>
+      <div id="featured-reviews" class="space-y-4 mb-8"></div>
+     </div><!-- All Reviews -->
+     <div>
+      <h2 class="text-2xl font-black text-transparent bg-gradient-to-r from-pink-400 to-purple-400 bg-clip-text mb-4">All Reviews</h2>
+      <div id="reviews-list" class="space-y-3">
+       <p class="text-gray-400 text-center py-12">🎮 Be the first to review! Play and share your thoughts!</p>
+      </div>
+     </div>
+    </div><!-- SHARE TAB -->
+    <div id="share-tab" class="hidden space-y-6">
+     <div class="grid md:grid-cols-2 gap-6"><!-- QR Code Section -->
+      <div class="bg-gray-800/80 backdrop-blur rounded-3xl p-6 shadow-xl border border-gray-700">
+       <h2 class="text-2xl font-black text-transparent bg-gradient-to-r from-pink-400 to-red-400 bg-clip-text mb-6">📱 QR Code</h2>
+       <p class="text-gray-300 text-sm mb-4">Scan to leave a review!</p>
+       <div id="qr-code" class="qr-container mx-auto"></div><button id="download-qr-btn" class="w-full mt-4 bg-gradient-to-r from-pink-600 to-red-600 hover:from-pink-700 hover:to-red-700 text-white font-bold py-2 rounded-lg transition transform hover:scale-105"> 📥 Download QR Code </button>
+      </div><!-- Share Link Section -->
+      <div class="bg-gray-800/80 backdrop-blur rounded-3xl p-6 shadow-xl border border-gray-700">
+       <h2 class="text-2xl font-black text-transparent bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text mb-6">🔗 Share Link</h2>
+       <p class="text-gray-300 text-sm mb-4">Share this link in your TikTok bio!</p>
+       <div class="bg-gray-700/50 rounded-lg p-3 mb-3 border border-gray-600">
+        <p id="share-link" class="text-pink-300 font-mono text-sm break-all"></p>
+       </div><button id="copy-link-btn" class="w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-bold py-2 rounded-lg transition transform hover:scale-105"> 📋 Copy Link </button>
+      </div>
+     </div><!-- Social Sharing -->
+     <div class="bg-gray-800/80 backdrop-blur rounded-3xl p-6 shadow-xl border border-gray-700">
+      <h2 class="text-2xl font-black text-transparent bg-gradient-to-r from-pink-400 to-red-400 bg-clip-text mb-6">🎬 Promote on TikTok</h2>
+      <div class="space-y-3">
+       <p class="text-gray-300 text-sm">💡 Try these captions:</p>
+       <div class="space-y-2">
+        <div class="bg-gray-700/50 rounded-lg p-3 border border-gray-600">
+         <p class="text-gray-200 text-sm">🌱 Leave your Seed Math review! The link is in my bio 👆 #gamereview #seedmath</p><button class="mt-2 text-xs bg-pink-600 hover:bg-pink-700 text-white px-3 py-1 rounded transition" onclick="copyText('🌱 Leave your Seed Math review! The link is in my bio 👆 #gamereview #seedmath')">Copy</button>
+        </div>
+        <div class="bg-gray-700/50 rounded-lg p-3 border border-gray-600">
+         <p class="text-gray-200 text-sm">Just played Seed Math 🎮 Drop your review link in bio! Rate it 5⭐ #indie #game</p><button class="mt-2 text-xs bg-pink-600 hover:bg-pink-700 text-white px-3 py-1 rounded transition" onclick="copyText('Just played Seed Math 🎮 Drop your review link in bio! Rate it 5⭐ #indie #game')">Copy</button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </main>
+  </div><!-- Toast -->
+  <div id="toast" class="fixed bottom-4 right-4 bg-gradient-to-r from-pink-500 to-red-500 text-white px-6 py-3 rounded-full shadow-xl hidden"></div><!-- Audio System -->
+  <script>
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicLoopId = null;
+    
+    function initAudio() {
+      if (!audioCtx) audioCtx = new AudioContext();
+    }
+    
+    // African-inspired background music with drums and melody
+    function playAfricanDrums() {
+      if (!audioCtx) return;
+      
+      const now = audioCtx.currentTime;
+      
+      // Create drum pattern
+      const bassDrum = audioCtx.createOscillator();
+      const bassGain = audioCtx.createGain();
+      bassDrum.connect(bassGain);
+      bassGain.connect(audioCtx.destination);
+      bassDrum.type = 'sine';
+      
+      // Deep African drum sound
+      bassDrum.frequency.setValueAtTime(150, now);
+      bassGain.gain.setValueAtTime(0.3, now);
+      bassGain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+      bassDrum.start(now);
+      bassDrum.stop(now + 0.4);
+      
+      // High drum
+      const highDrum = audioCtx.createOscillator();
+      const highGain = audioCtx.createGain();
+      highDrum.connect(highGain);
+      highGain.connect(audioCtx.destination);
+      highDrum.type = 'sine';
+      
+      highDrum.frequency.setValueAtTime(300, now + 0.2);
+      highGain.gain.setValueAtTime(0.2, now + 0.2);
+      highGain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+      highDrum.start(now + 0.2);
+      highDrum.stop(now + 0.35);
+    }
+    
+    // African melody pattern
+    function playAfricanMelody() {
+      if (!audioCtx) return;
+      
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.type = 'triangle';
+      
+      // Pentatonic African scale pattern
+      const notes = [
+        { freq: 220, duration: 0.15, delay: 0 },     // A
+        { freq: 247, duration: 0.15, delay: 0.2 },   // B
+        { freq: 330, duration: 0.15, delay: 0.4 },   // E
+        { freq: 247, duration: 0.15, delay: 0.6 },   // B
+        { freq: 220, duration: 0.2, delay: 0.8 },    // A
+      ];
+      
+      notes.forEach(note => {
+        const startTime = now + note.delay;
+        osc.frequency.setValueAtTime(note.freq, startTime);
+        gain.gain.setValueAtTime(0.1, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, startTime + note.duration);
+      });
+      
+      osc.start(now);
+      osc.stop(now + 1.2);
+    }
+    
+    function startBackgroundMusic() {
+      if (isMusicPlaying) return;
+      isMusicPlaying = true;
+      initAudio();
+      
+      const playPattern = () => {
+        if (!isMusicPlaying) return;
+        playAfricanDrums();
+        playAfricanMelody();
+      };
+      
+      playPattern();
+      musicLoopId = setInterval(playPattern, 1500);
+      
+      document.getElementById('music-toggle').classList.add('playing');
+    }
+    
+    function stopBackgroundMusic() {
+      isMusicPlaying = false;
+      if (musicLoopId) clearInterval(musicLoopId);
+      if (audioCtx) audioCtx.close();
+      audioCtx = null;
+      document.getElementById('music-toggle').classList.remove('playing');
+    }
+    
+    // Sound effects
+    function playSound(type) {
+      if (!audioCtx) initAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      
+      if (type === 'correct') {
+        // Triumphant correct sound
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+        osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2);
+        gain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.4);
+      } else if (type === 'wrong') {
+        // Wrong answer buzz
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(200, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(150, audioCtx.currentTime + 0.1);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.3);
+      } else if (type === 'move') {
+        osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.05);
+      }
+    }
+    
+    // Voice feedback
+    function speakFeedback(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 1;
+        utterance.pitch = 1;
+        utterance.volume = 1;
+        const voices = window.speechSynthesis.getVoices();
+        if (voices.length > 0) {
+          utterance.voice = voices[Math.floor(Math.random() * voices.length)];
+        }
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+  </script>
+  <script>
+    // Configuration
+    const defaultConfig = {
+      platform_title: '🌱 Seed Math',
+      platform_subtitle: 'Leave your review!',
+      tiktok_handle: '@ngwex1'
+    };
+    
+    // Game State
+    let gameState = {
+      pits: [2, 2, 2, 2, 2, 2, 2, 2],
+      score: 0,
+      level: 1,
+      targetPit: null,
+      correctAnswer: null,
+      recentAnswers: [],
+      animationSpeed: 300,
+      isAnimating: false
+    };
+    
+    // Reviews storage (localStorage)
+    let reviews = JSON.parse(localStorage.getItem('seedMathReviews')) || [];
+    let selectedRating = 0;
+    
+    // DOM Elements
+    const pits = document.querySelectorAll('.pit');
+    const questionArea = document.getElementById('question-area');
+    const feedbackArea = document.getElementById('feedback-area');
+    const instructions = document.getElementById('instructions');
+    const numberBtns = document.querySelectorAll('.number-btn');
+    const toast = document.getElementById('toast');
+    const tabs = document.querySelectorAll('.tab-btn');
+    const musicToggle = document.getElementById('music-toggle');
+    const tabContents = {
+      play: document.getElementById('play-tab'),
+      reviews: document.getElementById('reviews-tab'),
+      share: document.getElementById('share-tab')
+    };
+    
+    // Music toggle
+    musicToggle.addEventListener('click', () => {
+      if (isMusicPlaying) {
+        stopBackgroundMusic();
+      } else {
+        startBackgroundMusic();
+      }
+    });
+    
+    // Auto-start music when page loads
+    window.addEventListener('load', () => {
+      setTimeout(() => startBackgroundMusic(), 500);
+    });
+    
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          document.getElementById('platform-title').textContent = config.platform_title || defaultConfig.platform_title;
+          document.getElementById('platform-subtitle').textContent = config.platform_subtitle || defaultConfig.platform_subtitle;
+          const handle = config.tiktok_handle || defaultConfig.tiktok_handle;
+          document.getElementById('tiktok-link').href = `https://www.tiktok.com/${handle.replace('@', '')}?_r=1&_t=ZS-93rfhPQjyeF`;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['platform_title', config.platform_title || defaultConfig.platform_title],
+          ['platform_subtitle', config.platform_subtitle || defaultConfig.platform_subtitle],
+          ['tiktok_handle', config.tiktok_handle || defaultConfig.tiktok_handle]
+        ])
+      });
+    }
+    
+    // Initialize share link
+    function initShareLink() {
+      const handle = window.elementSdk?.config?.tiktok_handle || defaultConfig.tiktok_handle;
+      const shareLink = window.location.href;
+      document.getElementById('share-link').textContent = shareLink;
+      
+      // Generate QR code
+      setTimeout(() => {
+        new QRCode(document.getElementById('qr-code'), {
+          text: shareLink,
+          width: 200,
+          height: 200,
+          colorDark: '#000000',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+      }, 100);
+    }
+    
+    // Helper functions
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+    
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('✅ Copied!');
+      });
+    }
+    
+    // Tab switching
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const tabName = tab.id.replace('tab-', '');
+        
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.style.color = '#9ca3af';
+        });
+        Object.values(tabContents).forEach(content => content.classList.add('hidden'));
+        
+        tab.classList.add('active');
+        tab.style.color = '#ec4899';
+        tabContents[tabName].classList.remove('hidden');
+        
+        if (tabName === 'reviews') {
+          renderReviews();
+        }
+      });
+    });
+    
+    // Game functions
+    function renderPit(pitIndex) {
+      const pit = pits[pitIndex];
+      const seedCount = gameState.pits[pitIndex];
+      pit.innerHTML = '';
+      
+      for (let i = 0; i < seedCount; i++) {
+        const seed = document.createElement('div');
+        seed.className = 'seed w-5 h-5 rounded-full';
+        pit.appendChild(seed);
+      }
+    }
+    
+    function renderAllPits() {
+      for (let i = 0; i < 8; i++) renderPit(i);
+    }
+    
+    function renderTargetSeeds() {
+      const container = document.getElementById('target-seeds');
+      container.innerHTML = '';
+      const count = gameState.pits[gameState.targetPit];
+      
+      for (let i = 0; i < count; i++) {
+        const seed = document.createElement('div');
+        seed.className = 'seed w-6 h-6 rounded-full float';
+        seed.style.animationDelay = `${i * 0.2}s`;
+        container.appendChild(seed);
+      }
+    }
+    
+    async function animateSeeds(fromPit, seeds) {
+      gameState.isAnimating = true;
+      let currentPit = fromPit;
+      
+      gameState.pits[fromPit] = 0;
+      renderPit(fromPit);
+      
+      for (let i = 0; i < seeds; i++) {
+        await new Promise(resolve => setTimeout(resolve, gameState.animationSpeed));
+        
+        currentPit = (currentPit + 1) % 8;
+        gameState.pits[currentPit]++;
+        renderPit(currentPit);
+        
+        pits[currentPit].classList.add('seed-bounce');
+        setTimeout(() => pits[currentPit].classList.remove('seed-bounce'), 500);
+        
+        playSound('move');
+      }
+      
+      gameState.isAnimating = false;
+      gameState.targetPit = currentPit;
+      gameState.correctAnswer = gameState.pits[currentPit];
+      
+      showQuestion();
+    }
+    
+    function showQuestion() {
+      instructions.classList.add('hidden');
+      feedbackArea.classList.add('hidden');
+      questionArea.classList.remove('hidden');
+      
+      renderTargetSeeds();
+      
+      pits.forEach((pit, i) => {
+        if (i === gameState.targetPit) {
+          pit.classList.add('ring-4', 'ring-yellow-400', 'pulse');
+        } else {
+          pit.classList.remove('ring-4', 'ring-yellow-400', 'pulse');
+        }
+      });
+    }
+    
+    function handleAnswer(answer) {
+      questionArea.classList.add('hidden');
+      feedbackArea.classList.remove('hidden');
+      
+      const feedbackText = document.getElementById('feedback-text');
+      const starsContainer = document.getElementById('stars-container');
+      const feedbackContent = document.getElementById('feedback-content');
+      
+      if (answer === gameState.correctAnswer) {
+        feedbackText.textContent = '🎉 Great job!';
+        feedbackText.className = 'text-2xl font-bold text-green-400';
+        feedbackContent.classList.add('celebrate');
+        
+        starsContainer.innerHTML = '';
+        for (let i = 0; i < 3; i++) {
+          const star = document.createElement('span');
+          star.textContent = '⭐';
+          star.className = 'text-3xl star-burst';
+          star.style.animationDelay = `${i * 0.15}s`;
+          starsContainer.appendChild(star);
+        }
+        
+        playSound('correct');
+        speakFeedback('Well done! You got it right!');
+        
+        gameState.score++;
+        document.getElementById('score-display').textContent = gameState.score;
+        
+        gameState.recentAnswers.push(true);
+        if (gameState.recentAnswers.length > 5) gameState.recentAnswers.shift();
+        
+        adjustDifficulty();
+        
+        setTimeout(() => {
+          feedbackContent.classList.remove('celebrate');
+          resetForNextTurn();
+        }, 1500);
+        
+      } else {
+        feedbackText.textContent = '🤔 Try counting again!';
+        feedbackText.className = 'text-2xl font-bold text-yellow-400';
+        feedbackContent.classList.add('shake');
+        starsContainer.innerHTML = '<span class="text-3xl">🤔</span>';
+        
+        playSound('wrong');
+        speakFeedback('Oops! That was not correct. Try again!');
+        
+        gameState.recentAnswers.push(false);
+        if (gameState.recentAnswers.length > 5) gameState.recentAnswers.shift();
+        
+        adjustDifficulty();
+        
+        setTimeout(() => {
+          feedbackContent.classList.remove('shake');
+          feedbackArea.classList.add('hidden');
+          questionArea.classList.remove('hidden');
+        }, 1500);
+      }
+    }
+    
+    function adjustDifficulty() {
+      const recentCorrect = gameState.recentAnswers.filter(a => a).length;
+      
+      if (recentCorrect >= 4 && gameState.level < 5) {
+        gameState.level++;
+        gameState.animationSpeed = Math.max(100, gameState.animationSpeed - 50);
+        document.getElementById('level-display').textContent = gameState.level;
+        document.getElementById('level-display').classList.add('celebrate');
+        setTimeout(() => document.getElementById('level-display').classList.remove('celebrate'), 500);
+      } else if (recentCorrect <= 1 && gameState.level > 1) {
+        gameState.level--;
+        gameState.animationSpeed = Math.min(400, gameState.animationSpeed + 50);
+        document.getElementById('level-display').textContent = gameState.level;
+      }
+    }
+    
+    function resetForNextTurn() {
+      feedbackArea.classList.add('hidden');
+      instructions.classList.remove('hidden');
+      
+      pits.forEach(pit => pit.classList.remove('ring-4', 'ring-yellow-400', 'pulse'));
+      
+      gameState.targetPit = null;
+      gameState.correctAnswer = null;
+    }
+    
+    function handlePitClick(pitIndex) {
+      if (gameState.isAnimating || gameState.targetPit !== null) return;
+      if (gameState.pits[pitIndex] === 0) return;
+      
+      initAudio();
+      
+      const seeds = gameState.pits[pitIndex];
+      animateSeeds(pitIndex, seeds);
+    }
+    
+    // Game event listeners
+    pits.forEach((pit, index) => {
+      pit.addEventListener('click', () => handlePitClick(index));
+    });
+    
+    numberBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (gameState.targetPit === null) return;
+        initAudio();
+        const num = parseInt(btn.dataset.num);
+        handleAnswer(num);
+      });
+    });
+    
+    document.getElementById('reset-game-btn').addEventListener('click', () => {
+      gameState = {
+        pits: [2, 2, 2, 2, 2, 2, 2, 2],
+        score: 0,
+        level: 1,
+        targetPit: null,
+        correctAnswer: null,
+        recentAnswers: [],
+        animationSpeed: 300,
+        isAnimating: false
+      };
+      document.getElementById('score-display').textContent = '0';
+      document.getElementById('level-display').textContent = '1';
+      renderAllPits();
+      resetForNextTurn();
+    });
+    
+    document.getElementById('leave-review-btn').addEventListener('click', () => {
+      document.getElementById('tab-reviews').click();
+    });
+    
+    // Review system
+    document.querySelectorAll('#rating-stars span').forEach(star => {
+      star.addEventListener('click', () => {
+        selectedRating = parseInt(star.dataset.rating);
+        
+        document.querySelectorAll('#rating-stars span').forEach((s, i) => {
+          s.style.opacity = i < selectedRating ? '1' : '0.4';
+        });
+        
+        document.getElementById('rating-display').textContent = `${selectedRating} / 5 ⭐`;
+      });
+    });
+    
+    document.getElementById('submit-review-btn').addEventListener('click', () => {
+      const name = document.getElementById('review-name').value;
+      const title = document.getElementById('review-title').value;
+      const text = document.getElementById('review-text').value;
+      
+      if (!name || !title || !text || selectedRating === 0) {
+        showToast('⚠️ Please fill in all fields');
+        return;
+      }
+      
+      const review = {
+        id: Date.now(),
+        name,
+        title,
+        text,
+        rating: selectedRating,
+        date: new Date().toLocaleDateString()
+      };
+      
+      reviews.unshift(review);
+      localStorage.setItem('seedMathReviews', JSON.stringify(reviews));
+      
+      showToast('✅ Review submitted!');
+      document.getElementById('review-name').value = '';
+      document.getElementById('review-title').value = '';
+      document.getElementById('review-text').value = '';
+      selectedRating = 0;
+      document.querySelectorAll('#rating-stars span').forEach(s => s.style.opacity = '0.4');
+      document.getElementById('rating-display').textContent = 'Select a rating';
+      
+      renderReviews();
+    });
+    
+    // Render reviews
+    function renderReviews() {
+      const container = document.getElementById('reviews-list');
+      const featuredContainer = document.getElementById('featured-reviews');
+      const featuredSection = document.getElementById('featured-reviews-section');
+      
+      const topReviews = [...reviews].sort((a, b) => b.rating - a.rating).slice(0, 3);
+      
+      if (topReviews.length > 0) {
+        featuredSection.classList.remove('hidden');
+        featuredContainer.innerHTML = topReviews.map(review => `
+          <div class="review-card featured rounded-2xl p-4 border-2">
+            <div class="flex justify-between items-start mb-2">
+              <div>
+                <p class="font-black text-amber-600">${review.title}</p>
+                <p class="text-sm text-gray-600">by ${review.name}</p>
+              </div>
+              <p class="text-2xl">${'⭐'.repeat(review.rating)}</p>
+            </div>
+            <p class="text-gray-700 text-sm">${review.text}</p>
+            <p class="text-xs text-gray-500 mt-2">${review.date}</p>
+          </div>
+        `).join('');
+      } else {
+        featuredSection.classList.add('hidden');
+      }
+      
+      if (reviews.length === 0) {
+        container.innerHTML = '<p class="text-gray-400 text-center py-12">🎮 Be the first to review! Play and share your thoughts!</p>';
+        return;
+      }
+      
+      container.innerHTML = reviews.map(review => `
+        <div class="review-card rounded-2xl p-4 border border-gray-600">
+          <div class="flex justify-between items-start mb-2">
+            <div>
+              <p class="font-bold text-white">${review.title}</p>
+              <p class="text-sm text-gray-400">by ${review.name}</p>
+            </div>
+            <p class="text-lg">${'⭐'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</p>
+          </div>
+          <p class="text-gray-300 text-sm">${review.text}</p>
+          <p class="text-xs text-gray-500 mt-2">${review.date}</p>
+        </div>
+      `).join('');
+    }
+    
+    // Share functions
+    document.getElementById('copy-link-btn').addEventListener('click', () => {
+      const link = document.getElementById('share-link').textContent;
+      copyText(link);
+    });
+    
+    document.getElementById('download-qr-btn').addEventListener('click', () => {
+      const canvas = document.querySelector('#qr-code canvas');
+      if (canvas) {
+        const link = document.createElement('a');
+        link.href = canvas.toDataURL('image/png');
+        link.download = 'seed-math-review-qr.png';
+        link.click();
+        showToast('📥 QR code downloaded!');
+      }
+    });
+    
+    // Initialize
+    function init() {
+      renderAllPits();
+      initShareLink();
+      
+      // Set TikTok link
+      const handle = window.elementSdk?.config?.tiktok_handle || defaultConfig.tiktok_handle;
+      document.getElementById('tiktok-link').href = `https://www.tiktok.com/${handle.replace('@', '')}?_r=1&_t=ZS-93rfhPQjyeF`;
+    }
+    
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cd58240e6eb73a8',t:'MTc3MDk5ODExMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
